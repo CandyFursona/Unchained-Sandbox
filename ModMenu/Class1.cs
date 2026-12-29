@@ -27,11 +27,14 @@ SOFTWARE.
 
 using BepInEx;
 using HarmonyLib;
+using Photon.Pun; // isMasterClient Check
 using System;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Text;
 using UnityEngine;
 using Zorro.Core;
-using Photon.Pun; // isMasterClient Check
 
 namespace ModMenu
 {
@@ -39,6 +42,7 @@ namespace ModMenu
 
     public class Class1 : BaseUnityPlugin
     {
+        private string itemListFilePath;
         private bool showMenu = false;
         private int sliderValue = 20;
         private Item[] items;
@@ -96,6 +100,7 @@ namespace ModMenu
         private Harmony harmony;
         private void Awake()
         {
+
             Logger.LogInfo("Плагин запущен: Awake вызван");
 
             items = SingletonAsset<ItemDatabase>.Instance.Objects.ToArray();
@@ -113,6 +118,59 @@ namespace ModMenu
             harmony.PatchAll();
 
             Logger.LogInfo("GodMode loaded!");
+
+
+        }
+
+
+        private void CreateAndOpenItemList()
+        {
+            try
+            {
+                Item[] items = SingletonAsset<ItemDatabase>
+                    .Instance.Objects.ToArray();
+
+                itemListFilePath = Path.Combine(
+                    Path.GetTempPath(),
+                    "CONTENT_WARNING_ITEM_LIST.txt"
+                );
+
+                StringBuilder content = new StringBuilder();
+
+                foreach (Item item in items)
+                {
+                    string line =
+                        $"ID: {item.id} | " +
+                        $"Name: {item.name} | " +
+                        $"DisplayName: {item.displayName}";
+
+                    content.AppendLine(line);
+
+                    Logger.LogInfo(line);
+                }
+
+                File.WriteAllText(
+                    itemListFilePath,
+                    content.ToString(),
+                    Encoding.UTF8
+                );
+
+                Logger.LogInfo(
+                    $"Item list saved: {itemListFilePath}"
+                );
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = itemListFilePath,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(
+                    $"Failed to create item list: {ex}"
+                );
+            }
         }
 
         private void OnDestroy()
@@ -315,6 +373,10 @@ namespace ModMenu
                             Quaternion.identity
                         );
                     }
+                }
+                if (GUILayout.Button("Open Item List"))
+                {
+                    CreateAndOpenItemList();
                 }
             }
         }
