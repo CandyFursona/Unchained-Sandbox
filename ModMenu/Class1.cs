@@ -87,7 +87,7 @@ namespace ModMenu
         public static bool PLUGINGodMode = false;
         public static bool PLUGININFOXYGEN = false;
         public static bool PLUGINUNRAGDOLL = false;
-        public static bool PLUGINInfStamina = true;
+        public static bool PLUGINInfStamina = true; // в душе не ебу, после того как мод загружается оно сразу false, а когда было изначально false то сразу было true, я хуй пойми как это работает, но я просто сделал его true и всё окей, и да, я не знаю как это работает, но я не хочу разбираться, потому что мне похуй
 
         private Harmony harmony;
         private void Awake()
