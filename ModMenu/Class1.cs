@@ -276,39 +276,45 @@ namespace ModMenu
 
             GUILayout.Space(10);
         }
+
+        private int itemID;
         private void DrawSpawnerTab()
         {
-            GUI.contentColor = Color.cyan;
-            GUILayout.Label("EXPERIMENTAL");
-            GUI.contentColor = Color.white;
             GUI.skin.label.fontSize = 12;
             GUILayout.Label("Spawner:");
             GUI.skin.label.fontSize = 14;
 
-
-
             if (!PhotonNetwork.IsMasterClient)
             {
                 GUI.contentColor = Color.red;
-                GUILayout.Label("You are not the host! There may be some errors");
+                GUILayout.Label("You are not the host! Spawner is not available.");
                 GUI.contentColor = Color.white;
-            }
-
-            GUILayout.Space(10);
-
-            IDorNameInput = GUILayout.TextField(IDorNameInput);
-
-            if (GUILayout.Button("Spawn Item"))
+            } else
             {
-                int itemID = GetItemID(IDorNameInput);
-                if (itemID != -1)
+                GUILayout.Space(10);
+                GUI.skin.label.fontSize = 12;
+                GUILayout.Label("Enter Item ID or Name of item:");
+                GUI.skin.label.fontSize = 14;
+                IDorNameInput = GUILayout.TextField(IDorNameInput);
+
+                if (GUILayout.Button("Spawn Item"))
                 {
-                    PickupHandler.CreatePickup(
-                        (byte)itemID,
-                        null,
-                        Player.localPlayer.transform.position + Player.localPlayer.transform.forward * 2f,
-                        Quaternion.identity
-                    );
+                    if (IDorNameInput.Length > 0 && char.IsDigit(IDorNameInput[0]))
+                    {
+                        int itemID = int.Parse(IDorNameInput);
+                    } else
+                    {
+                        int itemID = GetItemID(IDorNameInput);
+                    }
+                    if (itemID != -1)
+                    {
+                        PickupHandler.CreatePickup(
+                            (byte)itemID,
+                            null,
+                            MainCamera.instance.GetDebugItemSpawnPos(),
+                            Quaternion.identity
+                        );
+                    }
                 }
             }
         }
