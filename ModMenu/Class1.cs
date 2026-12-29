@@ -114,17 +114,6 @@ namespace ModMenu
                 );
             }
 
-
-            var spawners = Object.FindObjectsOfType<MonsterSpawner>();
-
-            foreach (var spawner in spawners)
-            {
-                Logger.LogInfo(
-                    $"Monster: {spawner.monster}, " +
-                    $"Prefab: {spawner.monsterPrefab?.name}"
-                );
-            }
-
             harmony = new Harmony("example.godmode");
             harmony.PatchAll();
 
