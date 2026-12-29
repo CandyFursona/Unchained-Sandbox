@@ -47,7 +47,7 @@ namespace ModMenu
             if (Input.GetKeyDown(KeyCode.RightShift))
             {
                 showMenu = !showMenu;
-                Debug.Log("try open menu");
+                Logger.LogInfo("Trying Opening Menu");
             }
 
             var movements = FindObjectsByType<PlayerController>(FindObjectsSortMode.None);
@@ -87,6 +87,7 @@ namespace ModMenu
         public static bool PLUGINGodMode = false;
         public static bool PLUGININFOXYGEN = false;
         public static bool PLUGINUNRAGDOLL = false;
+        public static bool PLUGINInfStamina = false;
 
         private Harmony harmony;
         private void Awake()
@@ -195,6 +196,9 @@ namespace ModMenu
 
             if (GUILayout.Button("Ragdoll"))
                 Class1.PLUGINUNRAGDOLL = !Class1.PLUGINUNRAGDOLL;
+
+            if (GUILayout.Button("Infinite Stamina"))
+                Class1.PLUGINInfStamina = !Class1.PLUGINInfStamina;
 
             GUI.backgroundColor = Color.white;
 
