@@ -197,6 +197,10 @@ namespace ModMenu
             if (GUILayout.Button("Ragdoll"))
                 Class1.PLUGINUNRAGDOLL = !Class1.PLUGINUNRAGDOLL;
 
+
+            GUI.backgroundColor = PLUGINInfStamina
+                ? Color.red : Color.green;
+
             if (GUILayout.Button("Infinite Stamina"))
                 Class1.PLUGINInfStamina = !Class1.PLUGINInfStamina;
 
