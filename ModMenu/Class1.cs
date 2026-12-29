@@ -31,6 +31,9 @@ using System;
 using System.Linq;
 using UnityEngine;
 using Zorro.Core;
+using Photon.Pun; // isMasterClient Check
+
+// щас драчить уйду, похуй, потом всё сделаю
 
 namespace ModMenu
 {
@@ -118,6 +121,18 @@ namespace ModMenu
             harmony?.UnpatchSelf();
         }
 
+        private int GetItemID(string name)
+        {
+            Item item = items.FirstOrDefault(x => x.name == name);
+
+            if (item == null)
+            {
+                Logger.LogWarning($"Предмет с Name '{name}' не найден!");
+                return -1;
+            }
+
+            return item.id;
+        }
 
         private void DrawAboutTab()
         {
