@@ -276,9 +276,14 @@ namespace ModMenu
         }
         private void DrawSpawnerTab()
         {
+            GUI.contentColor = Color.cyan;
+            GUILayout.Label("EXPERIMENTAL");
+            GUI.contentColor = Color.white;
             GUI.skin.label.fontSize = 12;
             GUILayout.Label("Spawner:");
             GUI.skin.label.fontSize = 14;
+
+
 
             if (!PhotonNetwork.IsMasterClient)
             {
@@ -290,7 +295,6 @@ namespace ModMenu
             GUILayout.Space(10);
 
             IDorNameInput = GUILayout.TextField(IDorNameInput);
-            IDorNameInput = new string(input1.Where(char.IsDigit).ToArray());
 
             if (GUILayout.Button("Spawn Item"))
             {
