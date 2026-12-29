@@ -33,8 +33,6 @@ using UnityEngine;
 using Zorro.Core;
 using Photon.Pun; // isMasterClient Check
 
-// щас драчить уйду, похуй, потом всё сделаю
-
 namespace ModMenu
 {
     [BepInPlugin("com.modmenu.example", "My Mod Menu", "1.0.0")]
@@ -89,6 +87,7 @@ namespace ModMenu
 
         private string input1 = "";
         private string input2 = "";
+        private string IDorNameInput = "";
         public static bool PLUGINGodMode = false;
         public static bool PLUGININFOXYGEN = false;
         public static bool PLUGINUNRAGDOLL = false;
@@ -281,9 +280,31 @@ namespace ModMenu
             GUILayout.Label("Spawner:");
             GUI.skin.label.fontSize = 14;
 
+            if (!PhotonNetwork.IsMasterClient)
+            {
+                GUI.contentColor = Color.red;
+                GUILayout.Label("You are not the host! There may be some errors");
+                GUI.contentColor = Color.white;
+            }
+
             GUILayout.Space(10);
 
-            GUILayout.Label("пока что здесь ничего нету.");
+            IDorNameInput = GUILayout.TextField(IDorNameInput);
+            IDorNameInput = new string(input1.Where(char.IsDigit).ToArray());
+
+            if (GUILayout.Button("Spawn Item"))
+            {
+                int itemID = GetItemID(IDorNameInput);
+                if (itemID != -1)
+                {
+                    PickupHandler.CreatePickup(
+                        (byte)itemID,
+                        null,
+                        Player.localPlayer.transform.position + Player.localPlayer.transform.forward * 2f,
+                        Quaternion.identity
+                    );
+                }
+            }
         }
 
         private void DrawMapTap()

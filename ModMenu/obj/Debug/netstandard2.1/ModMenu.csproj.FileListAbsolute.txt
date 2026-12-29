@@ -20,3 +20,4 @@ C:\Users\Candy\source\repos\ModMenu\ModMenu\obj\Debug\netstandard2.1\ModMenu.pdb
 C:\Users\Candy\source\repos\ModMenu\ModMenu\bin\Debug\netstandard2.1\Zorro.Core.Runtime.dll
 C:\Users\Candy\source\repos\ModMenu\ModMenu\bin\Debug\netstandard2.1\PhotonUnityNetworking.dll
 C:\Users\Candy\source\repos\ModMenu\ModMenu\obj\Debug\netstandard2.1\ModMenu.sourcelink.json
+C:\Users\Candy\source\repos\ModMenu\ModMenu\bin\Debug\netstandard2.1\PhotonRealtime.dll
