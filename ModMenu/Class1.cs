@@ -1,0 +1,346 @@
+﻿/*
+кстати лол 90% проекта написал Claude и ChatGPT, Copilot Code
+а я сижу блять на табуретке это всё пишу  , и мне за это платят, а они просто сидят и пишут код, и им за это не платят
+
+MIT License
+
+Copyright (c) 2026 CandyFoxOwO, Claude, ChatGPT, Copilot Code
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+using BepInEx;
+using HarmonyLib;
+using System;
+using System.Linq;
+using UnityEngine;
+using Zorro.Core;
+
+namespace ModMenu
+{
+    [BepInPlugin("com.modmenu.example", "My Mod Menu", "1.0.0")]
+
+    public class Class1 : BaseUnityPlugin
+    {
+        private bool showMenu = false;
+        private int sliderValue = 20;
+        private Rect windowRect = new Rect(100, 100, 400, 320);
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.RightShift))
+            {
+                showMenu = !showMenu;
+                Debug.Log("try open menu");
+            }
+
+            var movements = FindObjectsByType<PlayerController>(FindObjectsSortMode.None);
+
+            foreach (var movement in movements)
+            {
+                movement.movementForce = (float)sliderValue;
+            }
+        }
+
+        private void OnGUI()
+        {
+            if (!showMenu)
+                return;
+
+            windowRect = GUI.Window(
+                123,
+                windowRect,
+                DrawWindow,
+                "Sandbox Unchained"
+            );
+        }
+
+        private int selectedTab = 0;
+
+        private readonly string[] tabs =
+        {
+            "About",
+            "Player",
+            "Functions",
+            "Spawner",
+            "Map"
+        };
+
+        private string input1 = "";
+        private string input2 = "";
+        public static bool PLUGINGodMode = false;
+        public static bool PLUGININFOXYGEN = false;
+        public static bool PLUGINUNRAGDOLL = false;
+
+        private Harmony harmony;
+        private void Awake()
+        {
+            Logger.LogInfo("Плагин запущен: Awake вызван");
+
+            foreach (Item item in SingletonAsset<ItemDatabase>.Instance.Objects)
+            {
+                Logger.LogInfo(
+                    $"ID: {item.id} | " +
+                    $"Name: {item.name} | " +
+                    $"DisplayName: {item.displayName}"
+                );
+            }
+
+            harmony = new Harmony("example.godmode");
+            harmony.PatchAll();
+
+            Logger.LogInfo("GodMode loaded!");
+        }
+
+        private void OnDestroy()
+        {
+            harmony?.UnpatchSelf();
+        }
+
+
+        private void DrawAboutTab()
+        {
+            GUI.skin.label.fontSize = 12;
+            GUILayout.Label("About:");
+            GUI.skin.label.fontSize = 14;
+            GUILayout.Space(10);
+            GUILayout.Label("Sandbox Unchained V1.0.0");
+            GUILayout.Label("Plugin BepInEx for Content Warning");
+            GUILayout.Label("Plugin make for fun, experimentation");
+            GUILayout.Label("Please, don't abuse it on multiplayer!");
+            GUI.backgroundColor = Color.blue;
+            GUILayout.Label("Home Page: https://github.com/CandyFursona/Content-Warning-Patch");
+            GUI.backgroundColor = Color.white;
+        }
+        private void DrawPlayerTab()
+        {
+            GUI.skin.label.fontSize = 12;
+            GUILayout.Label("Values:");
+            GUI.skin.label.fontSize = 14;
+
+            GUILayout.BeginHorizontal();
+
+            input1 = GUILayout.TextField(input1);
+            input1 = new string(input1.Where(char.IsDigit).ToArray());
+
+            if (GUILayout.Button("Give Money", GUILayout.Width(120)))
+            {
+                if (int.TryParse(input1, out int amount))
+                {
+                    SurfaceNetworkHandler.RoomStats.AddMoney(amount);
+                }
+                else
+                {
+                    Logger.LogInfo("Enter a valid number!");
+                }
+            }
+
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+
+            input2 = GUILayout.TextField(input2);
+            input2 = new string(input2.Where(char.IsDigit).ToArray());
+
+            if (GUILayout.Button("Give Metacoins", GUILayout.Width(120)))
+            {
+                if (int.TryParse(input2, out int value))
+                {
+                    MetaProgressionHandler.AddMetaCoins(value);
+                }
+                else
+                {
+                    Logger.LogInfo("Enter a valid number!");
+                }
+            }
+
+            GUILayout.EndHorizontal();
+
+            GUILayout.Space(10);
+
+            GUI.skin.label.fontSize = 12;
+            GUILayout.Label("Modules:");
+            GUI.skin.label.fontSize = 14;
+
+            GUI.backgroundColor = PLUGINGodMode
+                ? Color.green : Color.red;
+
+            if (GUILayout.Button("God Mode"))
+                Class1.PLUGINGodMode = !Class1.PLUGINGodMode;
+
+            GUI.backgroundColor = PLUGININFOXYGEN
+                ? Color.red : Color.green;
+
+            if (GUILayout.Button("Usage Oxygen"))
+                Class1.PLUGININFOXYGEN = !Class1.PLUGININFOXYGEN;
+
+            GUI.backgroundColor = PLUGINUNRAGDOLL
+                ? Color.red : Color.green;
+
+            if (GUILayout.Button("Ragdoll"))
+                Class1.PLUGINUNRAGDOLL = !Class1.PLUGINUNRAGDOLL;
+
+            GUI.backgroundColor = Color.white;
+
+            GUILayout.Label("Speed: " + sliderValue);
+
+            sliderValue = (int)GUILayout.HorizontalSlider(
+                sliderValue,
+                20f,
+                300f
+            );
+        }
+
+
+        private void DrawFunctionsTab()
+        {
+            GUI.skin.label.fontSize = 12;
+            GUILayout.Label("Instance Functions:");
+            GUI.skin.label.fontSize = 14;
+
+            GUI.backgroundColor = Color.yellow;
+
+            if (GUILayout.Button("Die"))
+            {
+                if (PLUGINGodMode)
+                {
+                    Class1.PLUGINGodMode = false;
+                    Player.localPlayer.RPCA_PlayerDie();
+                    Class1.PLUGINGodMode = true;
+                }
+                else
+                {
+                    Player.localPlayer.RPCA_PlayerDie();
+                }
+            }
+            if (GUILayout.Button("Enter Ragdoll"))
+            {
+                if (PLUGINUNRAGDOLL)
+                {
+                    Class1.PLUGINUNRAGDOLL = false;
+                    Player.localPlayer.RPCA_TakeDamageAndAddForce(0f, Vector3.zero, 3f);
+                    Class1.PLUGINUNRAGDOLL = true;
+
+                }
+                else
+                {
+                    Player.localPlayer.RPCA_TakeDamageAndAddForce(0f, Vector3.zero, 3f);
+                }
+            }
+
+            GUI.backgroundColor = Color.white;
+
+            GUILayout.Space(10);
+        }
+        private void DrawSpawnerTab()
+        {
+            GUI.skin.label.fontSize = 12;
+            GUILayout.Label("Spawner:");
+            GUI.skin.label.fontSize = 14;
+
+            GUILayout.Space(10);
+
+            GUILayout.Label("пока что здесь ничего нету.");
+        }
+
+        private void DrawMapTap()
+        {
+            GUI.skin.label.fontSize = 12;
+            GUILayout.Label("Map:");
+            GUI.skin.label.fontSize = 14;
+
+            GUILayout.Space(10);
+
+            GUILayout.Label("пока что здесь ничего нету.");
+        }
+
+        private void DrawWindow(int windowID)
+        {
+            // Tabs
+            selectedTab = GUILayout.Toolbar(selectedTab, tabs);
+
+            GUILayout.Space(10);
+
+            if (selectedTab == 0)
+            {
+                DrawAboutTab();
+            }
+
+            else if (selectedTab == 1)
+            {
+                DrawPlayerTab();
+            }
+
+            else if (selectedTab == 2)
+            {
+                DrawFunctionsTab();
+            }
+
+            else if (selectedTab == 3)
+            {
+                DrawSpawnerTab();
+            }
+
+            else if (selectedTab == 4)
+            {
+                DrawMapTap();
+            }
+
+
+            GUILayout.Space(10);
+
+            if (GUILayout.Button("Close"))
+            {
+                showMenu = false;
+            }
+
+            GUILayout.Space(2);
+
+            GUI.DragWindow(new Rect(0, 0, 10000, 25));
+        }
+    }
+}
+
+// TODO:
+// - Spawn Monsters
+// - Spawn Items
+// - Choosing Map ???
+// - Custom Object spawn
+
+// DnSpy: MonsterSpawner.cs: void SpawnMonster(string monster), GameObject SpawnMonster(string monster, Vector3 position)
+// MonsterSpawner.SpawnMonster(
+// "NAME_OF_PREFAB",
+//    new Vector3(10f, 5f, 20f)
+// );
+
+// Void SpawnMonster | Token: 0x060011D3 RID: 4563 RVA: 0x0004A358 File Offset: 0x00048558
+// GameObject SpawnMonster | Token: 0x060011D4 RID: 4564 RVA: 0x0004A414 File Offset: 0x00048614
+
+// DnSpy: PickupHandler.cs
+// public static Pickup CreatePickup(  | Token: 0x060008F8 RID: 2296 RVA: 0x0001FF11 File Offset: 0x0001E111
+// byte itemID,
+// ItemInstanceData data,
+// Vector3 pos,
+// Quaternion rot
+// )
+
+// DnSpy: ItemDatabase.cs: void AddRuntimeEntry(Item obj)
+// Get Collection: SingletonAsset<ItemDatabase>.Instance.Objects;  |  Token: 0x060005EB RID: 1515 RVA: 0x00015E6C File Offset: 0x0001406C
+
+// Олег хуесос, в двойне хуесос блять

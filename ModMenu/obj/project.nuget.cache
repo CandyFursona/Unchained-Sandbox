@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "9wW9YQliONo=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Candy\\source\\repos\\ModMenu\\ModMenu\\ModMenu.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Candy\\.nuget\\packages\\lib.harmony\\2.4.3\\lib.harmony.2.4.3.nupkg.sha512",
+    "C:\\Users\\Candy\\.nuget\\packages\\lib.harmony.ref\\2.4.3\\lib.harmony.ref.2.4.3.nupkg.sha512",
+    "C:\\Users\\Candy\\.nuget\\packages\\system.reflection.emit\\4.7.0\\system.reflection.emit.4.7.0.nupkg.sha512"
+  ],
+  "logs": []
+}

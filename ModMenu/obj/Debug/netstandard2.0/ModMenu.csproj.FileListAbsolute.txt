@@ -1,0 +1,5 @@
+C:\Users\Candy\source\repos\ModMenu\ModMenu\obj\Debug\netstandard2.0\ModMenu.csproj.AssemblyReference.cache
+C:\Users\Candy\source\repos\ModMenu\ModMenu\obj\Debug\netstandard2.0\ModMenu.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Candy\source\repos\ModMenu\ModMenu\obj\Debug\netstandard2.0\ModMenu.AssemblyInfoInputs.cache
+C:\Users\Candy\source\repos\ModMenu\ModMenu\obj\Debug\netstandard2.0\ModMenu.AssemblyInfo.cs
+C:\Users\Candy\source\repos\ModMenu\ModMenu\obj\Debug\netstandard2.0\ModMenu.csproj.CoreCompileInputs.cache
