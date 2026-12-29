@@ -125,7 +125,7 @@ namespace ModMenu
             GUILayout.Label("Plugin make for fun, experimentation");
             GUILayout.Label("Please, don't abuse it on multiplayer!");
             GUI.backgroundColor = Color.blue;
-            GUILayout.Label("Home Page: https://github.com/CandyFursona/Content-Warning-Patch");
+            GUILayout.Label("Home Page: https://github.com/CandyFursona/Unchained-Sandbox");
             GUI.backgroundColor = Color.white;
         }
         private void DrawPlayerTab()
