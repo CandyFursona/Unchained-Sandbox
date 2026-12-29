@@ -176,6 +176,25 @@ namespace ModMenu
         private void OnDestroy()
         {
             harmony?.UnpatchSelf();
+
+            try
+            {
+                if (!string.IsNullOrEmpty(itemListFilePath) &&
+                    File.Exists(itemListFilePath))
+                {
+                    File.Delete(itemListFilePath);
+
+                    Logger.LogInfo(
+                        "CONTENT_WARNING_ITEM_LIST deleted."
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(
+                    $"Failed to delete item list: {ex}"
+                );
+            }
         }
 
         private int GetItemID(string name)
