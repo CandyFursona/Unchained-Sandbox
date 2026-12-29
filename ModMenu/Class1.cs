@@ -139,13 +139,15 @@ namespace ModMenu
             GUILayout.Label("About:");
             GUI.skin.label.fontSize = 14;
             GUILayout.Space(10);
-            GUILayout.Label("Sandbox Unchained V1.0.0");
+            GUI.contentColor = Color.yellow;
+            GUILayout.Label("Sandbox Unchained Pre-Release");
+            GUI.contentColor = Color.white;
             GUILayout.Label("Plugin BepInEx for Content Warning");
             GUILayout.Label("Plugin make for fun, experimentation");
             GUILayout.Label("Please, don't abuse it on multiplayer!");
-            GUI.backgroundColor = Color.blue;
+            GUI.contentColor = Color.blue;
             GUILayout.Label("Home Page: https://github.com/CandyFursona/Unchained-Sandbox");
-            GUI.backgroundColor = Color.white;
+            GUI.contentColor = Color.white;
         }
         private void DrawPlayerTab()
         {
