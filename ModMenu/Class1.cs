@@ -40,6 +40,8 @@ namespace ModMenu
     {
         private bool showMenu = false;
         private int sliderValue = 20;
+        private Item[] items;
+
         private Rect windowRect = new Rect(100, 100, 400, 320);
         // test1132
         private void Update()
@@ -94,7 +96,9 @@ namespace ModMenu
         {
             Logger.LogInfo("Плагин запущен: Awake вызван");
 
-            foreach (Item item in SingletonAsset<ItemDatabase>.Instance.Objects)
+            items = SingletonAsset<ItemDatabase>.Instance.Objects.ToArray();
+
+            foreach (Item item in items)
             {
                 Logger.LogInfo(
                     $"ID: {item.id} | " +
