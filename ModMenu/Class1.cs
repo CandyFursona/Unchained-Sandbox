@@ -114,6 +114,12 @@ namespace ModMenu
                 );
             }
 
+
+            foreach (GameObject monster in MonsterUtils.GetMonsterPrefabs())
+            {
+                Logger.LogInfo("Monster: " + monster.name);
+            }
+
             harmony = new Harmony("example.godmode");
             harmony.PatchAll();
 
@@ -196,6 +202,7 @@ namespace ModMenu
                 );
             }
         }
+
 
         private int GetItemID(string name)
         {
