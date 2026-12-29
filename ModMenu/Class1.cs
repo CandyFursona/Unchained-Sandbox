@@ -115,9 +115,14 @@ namespace ModMenu
             }
 
 
-            foreach (GameObject monster in MonsterUtils.GetMonsterPrefabs())
+            var spawners = Object.FindObjectsOfType<MonsterSpawner>();
+
+            foreach (var spawner in spawners)
             {
-                Logger.LogInfo("Monster: " + monster.name);
+                Logger.LogInfo(
+                    $"Monster: {spawner.monster}, " +
+                    $"Prefab: {spawner.monsterPrefab?.name}"
+                );
             }
 
             harmony = new Harmony("example.godmode");
