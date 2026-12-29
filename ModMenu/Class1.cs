@@ -301,10 +301,10 @@ namespace ModMenu
                 {
                     if (IDorNameInput.Length > 0 && char.IsDigit(IDorNameInput[0]))
                     {
-                        int itemID = int.Parse(IDorNameInput);
+                        itemID = int.Parse(IDorNameInput);
                     } else
                     {
-                        int itemID = GetItemID(IDorNameInput);
+                        itemID = GetItemID(IDorNameInput);
                     }
                     if (itemID != -1)
                     {
