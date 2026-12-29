@@ -87,7 +87,7 @@ namespace ModMenu
         public static bool PLUGINGodMode = false;
         public static bool PLUGININFOXYGEN = false;
         public static bool PLUGINUNRAGDOLL = false;
-        public static bool PLUGINInfStamina = false;
+        public static bool PLUGINInfStamina = true;
 
         private Harmony harmony;
         private void Awake()
