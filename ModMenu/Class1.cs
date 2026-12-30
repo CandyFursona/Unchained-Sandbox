@@ -92,6 +92,7 @@ namespace ModMenu
         private string input1 = "";
         private string input2 = "";
         private string IDorNameInput = "";
+        private string MonsterPrefabInput = "";
         public static bool PLUGINGodMode = false;
         public static bool PLUGININFOXYGEN = false;
         public static bool PLUGINUNRAGDOLL = false;
@@ -397,6 +398,16 @@ namespace ModMenu
                 if (GUILayout.Button("Open Item List"))
                 {
                     CreateAndOpenItemList();
+                }
+                GUILayout.Space(10);
+                GUI.skin.label.fontSize = 12;
+                GUILayout.Label("Enter Name of Monster Prefab:");
+                GUI.skin.label.fontSize = 14;
+                MonsterPrefabInput = GUILayout.TextField(MonsterPrefabInput);
+
+                if (GUILayout.Button("Spawn Monster")) 
+                {
+                    MonsterSpawner.SpawnMonster(MonsterPrefabInput, MainCamera.instance.GetDebugItemSpawnPos());
                 }
             }
         }
