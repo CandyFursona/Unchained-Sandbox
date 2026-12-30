@@ -57,11 +57,9 @@ namespace ModMenu
                 Logger.LogInfo("Trying Opening Menu");
             }
 
-            var movements = FindObjectsByType<PlayerController>(FindObjectsSortMode.None);
-
-            foreach (var movement in movements)
+            if (Player.localPlayer != null)
             {
-                movement.movementForce = (float)sliderValue;
+                Player.localPlayer.refs.controller.movementForce = (float)sliderValue;
             }
         }
 
