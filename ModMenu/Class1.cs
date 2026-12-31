@@ -35,6 +35,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using Zorro.Core;
+using System.Collections;
 
 namespace ModMenu
 {
@@ -450,6 +451,21 @@ namespace ModMenu
             GUILayout.Label("пока что здесь ничего нету.");
         }
 
+
+        IEnumerator BombSpawn()
+        {
+            for (int i = 0; i <= 100; i++)
+            {
+                yield return new WaitForSeconds(0.1f);
+                PickupHandler.CreatePickup(
+                    (byte)62,
+                    null,
+                    MainCamera.instance.GetDebugItemSpawnPos(),
+                    Quaternion.identity
+                );
+            }
+        }
+
         private void DrawDangerZoneTab()
         {
             GUI.backgroundColor = Color.red;
@@ -467,7 +483,11 @@ namespace ModMenu
                         Quaternion.identity
                     );
                 }
+            }
 
+            if (GUILayout.Button("Spawn 100 Bombs"))
+            {
+                StartCoroutine(BombSpawn());
             }
             GUI.backgroundColor = Color.white;
         }
