@@ -96,6 +96,7 @@ namespace ModMenu
         public static bool PLUGINUNRAGDOLL = false;
         public static bool PLUGINInfStamina = true; // в душе не ебу, после того как мод загружается оно сразу false, а когда было изначально false то сразу было true, я хуй пойми как это работает, но я просто сделал его true и всё окей, и да, я не знаю как это работает, но я не хочу разбираться, потому что мне похуй
 
+        public static bool PLUGINBlindEnemies = false;
         private Harmony harmony;
         private void Awake()
         {
@@ -302,6 +303,12 @@ namespace ModMenu
 
             if (GUILayout.Button("Infinite Stamina"))
                 Class1.PLUGINInfStamina = !Class1.PLUGINInfStamina;
+
+            GUI.backgroundColor = PLUGINBlindEnemies
+                ? Color.red : Color.green;
+
+            if (GUILayout.Button("Blind Enemies"))
+                Class1.PLUGINBlindEnemies = !Class1.PLUGINBlindEnemies;
 
             GUI.backgroundColor = Color.white;
 
