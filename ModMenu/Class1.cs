@@ -497,30 +497,5 @@ namespace ModMenu
 }
 
 // TODO:
-// - Spawn Monsters
-// - Spawn Items
 // - Choosing Map ???
 // - Custom Object spawn
-
-// DnSpy: MonsterSpawner.cs: void SpawnMonster(string monster), GameObject SpawnMonster(string monster, Vector3 position)
-// MonsterSpawner.SpawnMonster(
-// "NAME_OF_PREFAB",
-//    new Vector3(10f, 5f, 20f)
-// );
-
-// Void SpawnMonster | Token: 0x060011D3 RID: 4563 RVA: 0x0004A358 File Offset: 0x00048558
-// GameObject SpawnMonster | Token: 0x060011D4 RID: 4564 RVA: 0x0004A414 File Offset: 0x00048614
-
-// DnSpy: PickupHandler.cs
-// public static Pickup CreatePickup(  | Token: 0x060008F8 RID: 2296 RVA: 0x0001FF11 File Offset: 0x0001E111
-// byte itemID,
-// ItemInstanceData data,
-// Vector3 pos,
-// Quaternion rot
-// )
-
-// DnSpy: ItemDatabase.cs: void AddRuntimeEntry(Item obj)
-// Get Collection: SingletonAsset<ItemDatabase>.Instance.Objects;  |  Token: 0x060005EB RID: 1515 RVA: 0x00015E6C File Offset: 0x0001406C
-
-// Олег хуесос, в двойне хуесос блять
-// хуй хуй ху йхуй хуй хуй 
