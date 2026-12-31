@@ -47,7 +47,7 @@ namespace ModMenu
         private int sliderValue = 20;
         private Item[] items;
 
-        private Rect windowRect = new Rect(100, 100, 400, 320);
+        private Rect windowRect = new Rect(100, 100, 450, 320);
         // test1132
         private void Update()
         {
@@ -67,6 +67,14 @@ namespace ModMenu
         {
             if (!showMenu)
                 return;
+            
+            if (selectedTab == 5)
+            {
+                GUI.backgroundColor = Color.red;
+            } else
+            {
+                GUI.backgroundColor = Color.white;
+            }
 
             windowRect = GUI.Window(
                 123,
@@ -84,7 +92,8 @@ namespace ModMenu
             "Player",
             "Functions",
             "Spawner",
-            "Map"
+            "Map",
+            "Danger Zone"
         };
 
         private string input1 = "";
@@ -428,9 +437,17 @@ namespace ModMenu
             GUILayout.Label("пока что здесь ничего нету.");
         }
 
+        private void DrawDangerZoneTab()
+        {
+            GUI.skin.label.fontSize = 12;
+            GUILayout.Label("Danger Zone:");
+            GUI.skin.label.fontSize = 14;
+            GUILayout.Space(10);
+            GUILayout.Label("пока что здесь ничего нету.");
+        }
+
         private void DrawWindow(int windowID)
         {
-            // Tabs
             selectedTab = GUILayout.Toolbar(selectedTab, tabs);
 
             GUILayout.Space(10);
@@ -460,6 +477,10 @@ namespace ModMenu
                 DrawMapTap();
             }
 
+            else if (selectedTab == 5)
+            {
+                DrawDangerZoneTab();
+            }
 
             GUILayout.Space(10);
 
