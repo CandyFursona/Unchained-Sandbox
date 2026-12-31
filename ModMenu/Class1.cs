@@ -207,7 +207,20 @@ namespace ModMenu
         }
 
 
+        public static void ShootRay(float distance = 100f)
+        {
+            Camera cam = Camera.main;
 
+            if (cam == null)
+                return;
+
+            Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+
+            if (Physics.Raycast(ray, out RaycastHit hit, distance))
+            {
+                Destroy(hit.collider.gameObject);
+            }
+        }
 
         private int GetItemID(string name)
         {
@@ -439,11 +452,14 @@ namespace ModMenu
 
         private void DrawDangerZoneTab()
         {
-            GUI.skin.label.fontSize = 12;
-            GUILayout.Label("Danger Zone:");
-            GUI.skin.label.fontSize = 14;
-            GUILayout.Space(10);
-            GUILayout.Label("пока что здесь ничего нету.");
+            GUI.backgroundColor = Color.red;
+            if (GUILayout.Button("Destroy Object"))
+            {
+                ShootRay();
+            }
+
+
+            GUI.backgroundColor = Color.white;
         }
 
         private void DrawWindow(int windowID)
