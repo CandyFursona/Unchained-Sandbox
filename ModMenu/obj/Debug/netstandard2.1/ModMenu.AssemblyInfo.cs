@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ModMenu")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a204e3894a4aa4bd733a338337b5f91f362e2d3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69ee0f9624d33bc9c1987123f15c88fb3f39611b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ModMenu")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ModMenu")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

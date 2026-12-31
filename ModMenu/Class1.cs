@@ -80,7 +80,7 @@ namespace ModMenu
                 123,
                 windowRect,
                 DrawWindow,
-                "Sandbox Unchained"
+                "Sandbox Unchained" + " | " + tabs[selectedTab]
             );
         }
 
