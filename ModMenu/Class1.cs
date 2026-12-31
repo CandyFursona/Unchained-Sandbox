@@ -197,6 +197,8 @@ namespace ModMenu
         }
 
 
+
+
         private int GetItemID(string name)
         {
             Item item = items.FirstOrDefault(x => x.name == name);
@@ -347,6 +349,10 @@ namespace ModMenu
                 {
                     Player.localPlayer.RPCA_TakeDamageAndAddForce(0f, Vector3.zero, 3f);
                 }
+            }
+            if (GUILayout.Button("Unlock Player from attaching"))
+            {
+                PlayerRelease.Release(Player.localPlayer);
             }
 
             GUI.backgroundColor = Color.white;
