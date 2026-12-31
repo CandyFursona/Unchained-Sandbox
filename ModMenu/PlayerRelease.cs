@@ -35,7 +35,7 @@ public static class PlayerRelease
             method?.Invoke(Worm, null);
         }
 
-        foreach (Bot_Snactcho Snathco in UnityEngine.Object.FindObjectsOfType<Bot_Snactcho>())
+        foreach (Bot_Snactcho Snathco in UnityEngine.Object.FindObjectsOfType<Bot_Snactcho>()) // fix it
         {
             MethodInfo method = typeof(Bot_Snactcho).GetMethod(
                 "RPCA_TeleportAway",
@@ -45,7 +45,7 @@ public static class PlayerRelease
             method?.Invoke(Snathco, null);
         }
 
-        foreach (Bot_Jelly Jelly in UnityEngine.Object.FindObjectsOfType<Bot_Jelly>())
+        foreach (Bot_Jelly Jelly in UnityEngine.Object.FindObjectsOfType<Bot_Jelly>()) 
         {
             MethodInfo method = typeof(Bot_Jelly).GetMethod(
                 "RPCA_DropAndFlee",
