@@ -34,5 +34,25 @@ public static class PlayerRelease
 
             method?.Invoke(Worm, null);
         }
+
+        foreach (Bot_Snactcho Snathco in UnityEngine.Object.FindObjectsOfType<Bot_Snactcho>())
+        {
+            MethodInfo method = typeof(Bot_Snactcho).GetMethod(
+                "RPCA_TeleportAway",
+                BindingFlags.Instance | BindingFlags.NonPublic
+            );
+
+            method?.Invoke(Snathco, null);
+        }
+
+        foreach (Bot_Jelly Jelly in UnityEngine.Object.FindObjectsOfType<Bot_Jelly>())
+        {
+            MethodInfo method = typeof(Bot_Jelly).GetMethod(
+                "RPCA_DropAndFlee",
+                BindingFlags.Instance | BindingFlags.NonPublic
+            );
+
+            method?.Invoke(Jelly, null);
+        }
     }
 }
