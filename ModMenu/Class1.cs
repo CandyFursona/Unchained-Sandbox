@@ -350,7 +350,7 @@ namespace ModMenu
                     Player.localPlayer.RPCA_TakeDamageAndAddForce(0f, Vector3.zero, 3f);
                 }
             }
-            if (GUILayout.Button("Unlock Player from attaching"))
+            if (GUILayout.Button("Unlock Player from attaching (Universal method)"))
             {
                 PlayerRelease.Release(Player.localPlayer);
             }
