@@ -457,8 +457,18 @@ namespace ModMenu
             {
                 ShootRay();
             }
+            if (GUILayout.Button("Spawn All Items"))
+            {
+                for (int i = 0; i <= 67; i++) {
+                    PickupHandler.CreatePickup(
+                        (byte)i,
+                        null,
+                        MainCamera.instance.GetDebugItemSpawnPos(),
+                        Quaternion.identity
+                    );
+                }
 
-
+            }
             GUI.backgroundColor = Color.white;
         }
 
