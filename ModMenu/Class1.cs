@@ -304,12 +304,6 @@ namespace ModMenu
             if (GUILayout.Button("Infinite Stamina"))
                 Class1.PLUGINInfStamina = !Class1.PLUGINInfStamina;
 
-            GUI.backgroundColor = PLUGINBlindEnemies
-                ? Color.red : Color.green;
-
-            if (GUILayout.Button("Blind Enemies"))
-                Class1.PLUGINBlindEnemies = !Class1.PLUGINBlindEnemies;
-
             GUI.backgroundColor = Color.white;
 
             GUILayout.Label("Speed: " + sliderValue);

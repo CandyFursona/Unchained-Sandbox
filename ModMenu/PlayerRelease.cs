@@ -24,5 +24,15 @@ public static class PlayerRelease
 
             method?.Invoke(harpoon, null);
         }
+
+        foreach (Attacks_Worm Worm in UnityEngine.Object.FindObjectsOfType<Attacks_Worm>())
+        {
+            MethodInfo method = typeof(Attacks_Worm).GetMethod(
+                "UnAttachAll",
+                BindingFlags.Instance | BindingFlags.NonPublic
+            );
+
+            method?.Invoke(Worm, null);
+        }
     }
 }
