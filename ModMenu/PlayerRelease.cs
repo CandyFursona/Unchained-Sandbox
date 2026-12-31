@@ -1,4 +1,5 @@
 ﻿using DefaultNamespace;
+using Photon.Pun;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -35,15 +36,35 @@ public static class PlayerRelease
             method?.Invoke(Worm, null);
         }
 
-        foreach (Bot_Snactcho Snathco in UnityEngine.Object.FindObjectsOfType<Bot_Snactcho>()) // fix it
+        foreach (Bot_Snactcho snatcho in UnityEngine.Object.FindObjectsOfType<Bot_Snactcho>())
         {
-            MethodInfo method = typeof(Bot_Snactcho).GetMethod(
-                "RPCA_TeleportAway",
-                BindingFlags.Instance | BindingFlags.NonPublic
+            if (snatcho == null)
+                continue;
+
+            PhotonView view = snatcho.GetComponent<PhotonView>();
+
+            if (view == null || !view.IsMine)
+                continue;
+
+            FieldInfo field = typeof(Bot_Snactcho).GetField(
+                "snatchedPlayer",
+                BindingFlags.Instance | BindingFlags.Public
             );
 
-            method?.Invoke(Snathco, null);
+            Player capturedPlayer = field?.GetValue(snatcho) as Player;
+
+            view.RPC(
+                "RPCA_TeleportAway",
+                RpcTarget.All,
+                snatcho.transform.position
+            );
+
+            if (capturedPlayer != null)
+            {
+                capturedPlayer.data.isSnatched = false;
+            }
         }
+
 
         foreach (Bot_Jelly Jelly in UnityEngine.Object.FindObjectsOfType<Bot_Jelly>()) 
         {
